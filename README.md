@@ -36,11 +36,14 @@ https://dlin.web.unc.edu/software/IntCens/
 
 Download the Linux executable and place it in the repository directory with the filename `unireg`.
 
-The proportional hazards diagnostic scripts automatically download the C++ code provided by Xu, Zeng, and Lin (2026) from:
+The proportional hazards diagnostic scripts automatically download and compile the required C++ code provided by Xu, Zeng, and Lin
+(2026) from:
 
 https://github.com/yangjc-xu/check-cox-int
 
-A working C++ compiler is required for these diagnostics. SAS analyses in the book chapter require SAS/STAT with `PROC ICLIFETEST` and `PROC ICPHREG`.
+No manual download is required. However, an internet connection for the initial download and a working C++ compiler are required. 
+
+SAS analyses in the book chapter require SAS/STAT with `PROC ICLIFETEST` and `PROC ICPHREG`.
 
 Run all R scripts with the repository directory as the working directory. For example, after cloning the repository, use:
 
