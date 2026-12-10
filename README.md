@@ -1,3 +1,17 @@
+## Overview
+
+This repository provides R and SAS code for two related works
+on interval-censored survival data:
+
+- Research article: "A Likelihood Ratio Testing Approach for
+  Interval-Censored Data."
+- Book chapter: "Interval Censoring."
+
+The following sections describe the corresponding code, data,
+software requirements, and instructions for reproducing the results.
+
+## Research Article
+
 # A Likelihood Ratio Testing Approach for Interval-Censored Data
 
 Yuan Wu and Susan Halabi
@@ -145,6 +159,39 @@ Rscript hemophilia_PH_diagnostic.R
 ```
 
 ## Reproducibility
+
+## Book chapter: Interval Censoring
+
+The following additional programs reproduce the Hemophilia and Trial 98 analyses in the book chapter. Run the R scripts from the repository directory. The chapter uses the same `functions.R`, `Trial98_interval_censored_451.xlsx`, and Linux `unireg` executable as the paper. In addition to the R packages listed above, install `interval`, `icenReg`, and `ggplot2`. SAS analyses require SAS/STAT with `PROC ICLIFETEST` and `PROC ICPHREG`.
+
+### Hemophilia: nonparametric survival analysis
+
+1. Run `Hemophilia_R_analysis.R` to fit the interval-censored NPMLE, compute Sun's score test, and fit the Kaplan–Meier curves and ordinary log-rank test after naive conversion using right endpoints. The script creates `Hemophilia_R_fits.RData` and `hemophilia_SAS_input.csv`.
+2. Run `Hemophilia_ICLIFETEST.sas` in SAS to obtain the interval-censored survival estimates and generalized log-rank test. It creates `hemophilia_SAS_survival.csv`.
+3. Run `Hemophilia_ggplot.R` to generate `Hemophilia_Figure1_3.pdf` (and PNG) from the R fits and SAS survival estimates.
+
+```bash
+Rscript Hemophilia_R_analysis.R
+# Run Hemophilia_ICLIFETEST.sas in SAS, then:
+Rscript Hemophilia_ggplot.R
+```
+
+The chi-square reference p-values in the chapter can be calculated using `pchisq(c(287.4916, 388.8765, 434), df = 3, lower.tail = FALSE)` in R. These are based on the displayed (rounded) test statistics. The Hemophilia proportional hazards diagnostic is reproduced by the existing `hemophilia_PH_diagnostic.R` script.
+
+### Trial 98: Cox PH regression
+
+1. Run `Trial98_comparison.R` for the bootstrap LRT (1,000 replications), UM, ICsurv, Zeng, Lu, icenReg (500 bootstrap samples for standard errors), and Weibull regression. The script also performs the proportional hazards diagnostic and creates `trial98_SAS_input.csv`. Regression estimates, standard errors, and p-values are saved in `trial98_chapter_estimates.csv`, `trial98_chapter_SEs.csv`, and `trial98_chapter_pvalues.csv`, respectively.
+2. Run `Trial98_ICPHREG.sas` in SAS for the interval-censored Cox PH regression with seven regression covariates. It creates `trial98_SAS_estimates.csv` and `trial98_SAS_covariance.csv`.
+3. Run `Trial98_SAS_Wald.R` to obtain the SAS individual and global Wald p-values reported in the chapter. The global test uses the seven regression coefficients and their covariance matrix; the spline coefficients are excluded.
+
+```bash
+Rscript Trial98_comparison.R
+# Run Trial98_ICPHREG.sas in SAS, then:
+Rscript Trial98_SAS_Wald.R
+```
+
+The SAS programs assume that the SAS working directory contains the input CSV files. If using a different working directory, specify full paths in their import and export statements. The SAS input and exported result CSV files are included for convenience; the supplied SAS outputs can also be used to reproduce the Hemophilia figure and the SAS Wald p-values without rerunning SAS.
+
 
 Random seeds are specified in the scripts. The simulation studies may require substantial computing time, particularly for the bootstrap procedure and the Lu and Zeng methods.
 
