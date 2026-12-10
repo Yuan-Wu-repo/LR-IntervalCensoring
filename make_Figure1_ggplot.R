@@ -1,4 +1,3 @@
-setwd("~/LR_IC")
 library(ggplot2)
 
 sizes <- c(50, 100, 200, 500)
