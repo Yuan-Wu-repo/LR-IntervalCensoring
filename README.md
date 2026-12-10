@@ -1,26 +1,13 @@
-## Overview
+# Interval-Censored Survival Analysis
 
-This repository provides R and SAS code for two related works
-on interval-censored survival data:
+This repository provides R and SAS code and data for two related works on interval-censored survival data:
 
-- Research article: "A Likelihood Ratio Testing Approach for
-  Interval-Censored Data."
-- Book chapter: "Interval Censoring."
-
-The following sections describe the corresponding code, data,
-software requirements, and instructions for reproducing the results.
-
-## Research Article
-
-# A Likelihood Ratio Testing Approach for Interval-Censored Data
-
-Yuan Wu and Susan Halabi
-
-This repository provides the R code and data for reproducing the simulation studies and real-data analyses presented in our manuscript, **A Likelihood Ratio Testing Approach for Interval-Censored Data**.
+- Research article: **A Likelihood Ratio Testing Approach for Interval-Censored Data**, by Yuan Wu and Susan Halabi.
+- Book chapter: **Interval Censoring**.
 
 ## Software Requirements
 
-The following R packages are required:
+The following R packages are used in the research article and book chapter:
 
 - MASS
 - pracma
@@ -31,12 +18,16 @@ The following R packages are required:
 - readxl
 - Rcpp
 - RcppArmadillo
+- ggplot2
+- interval (book chapter)
+- icenReg (book chapter)
 
 The additional packages can be installed using:
 
 ```r
 install.packages(c("MASS", "pracma", "survival", "ICsurv",
-                   "PenIC", "readxl", "Rcpp", "RcppArmadillo"))
+                   "PenIC", "readxl", "Rcpp", "RcppArmadillo",
+                   "ggplot2", "interval", "icenReg"))
 ```
 
 The comparisons with the method of Zeng, Mao, and Lin (2016) require the `unireg` executable from the IntCens software:
@@ -49,11 +40,17 @@ The proportional hazards diagnostic scripts automatically download the C++ code 
 
 https://github.com/yangjc-xu/check-cox-int
 
-A working C++ compiler is required for these diagnostics.
+A working C++ compiler is required for these diagnostics. SAS analyses in the book chapter require SAS/STAT with `PROC ICLIFETEST` and `PROC ICPHREG`.
 
-All scripts should be executed from the repository directory.
+Run all R scripts with the repository directory as the working directory. For example, after cloning the repository, use:
 
-## Functions
+```bash
+cd LR-IntervalCensoring
+```
+
+The scripts use relative paths and generate their output files in this directory. The simulation and Trial 98 regression scripts that use the Linux `unireg` executable must be run in a compatible Linux environment.
+
+## Shared Functions and Data
 
 ### `functions.R`
 
@@ -64,13 +61,23 @@ Contains the supporting functions for:
 - Constructing spline bases and knot sequences.
 - Implementing the comparison with the Zeng method.
 
-## Simulation Studies
+### `Trial98_interval_censored_451.xlsx`
 
-### `simulation_estimation.R`
+Contains the processed interval-censored data for 451 participants from Trial 98, a randomized placebo-controlled trial of primaquine for preventing *Plasmodium vivax* infection in Papua New Guinean children.
+
+The workbook includes the analysis-ready dataset and individual assessment schedules used in the model-based bootstrap procedure. The data were obtained from publicly available longitudinal data associated with Robinson et al. (2015) and Hofmann et al. (2017).
+
+The Hemophilia dataset used in both works is available in the R package ICsurv.
+
+## Research Article: A Likelihood Ratio Testing Approach for Interval-Censored Data
+
+### Simulation Studies
+
+#### `simulation_estimation.R`
 
 Compares the estimation accuracy, computational efficiency, and numerical stability of four estimation methods: UM, Lu, Zeng, and ICsurv.
 
-The script performs 1,000 simulation replications for each sample size and generates the numerical results for Table 1 and the baseline survival curves for Figure 1.
+The script performs 1,000 simulation replications for each sample size and generates the numerical results for Table 1 and the estimated baseline survival curves for Figure 1.
 
 Run the following commands from a terminal:
 
@@ -81,11 +88,21 @@ Rscript simulation_estimation.R 200
 Rscript simulation_estimation.R 500
 ```
 
-The output includes bias, standard deviation, mean squared error, computing time, failure rate, integrated squared error, and estimated baseline survival curves.
+The output includes bias, standard deviation, mean squared error, computing time, failure rate, integrated squared error, censoring rates, and estimated baseline survival curves.
 
-The survival curve output files for the four sample sizes can be combined to construct Figure 1.
+The sample-size-specific results for Table 1 and the censoring rates are saved in `Table1_n<size>.csv` and `Censoring_n<size>.csv`, respectively.
 
-### `simulation_bootstrap.R`
+#### `make_Figure1_ggplot.R`
+
+After completing the estimation simulations for all four sample sizes, run:
+
+```bash
+Rscript make_Figure1_ggplot.R
+```
+
+The script reads `Figure1_curves_n50.csv`, `Figure1_curves_n100.csv`, `Figure1_curves_n200.csv`, and `Figure1_curves_n500.csv` and generates the four-panel Figure 1 in `Figure1_survival_all_sizes.pdf` and `Figure1_survival_all_sizes.png`.
+
+#### `simulation_bootstrap.R`
 
 Compares the proposed likelihood ratio test (LRT) with model-based bootstrap inference and four Wald testing approaches: Lu, Zeng, UM Wald, and ICsurv.
 
@@ -120,17 +137,9 @@ Each chunk produces a CSV file containing rejection rates, rejection counts, and
 
 The final rejection rates are obtained by dividing the total rejection counts across the four chunks by the corresponding total numbers of valid replications.
 
-## Real-Data Analyses
+### Real-Data Analyses
 
-### `Trial98_interval_censored_451.xlsx`
-
-Contains the processed interval-censored data for 451 participants from Trial 98, a randomized placebo-controlled trial of primaquine for preventing Plasmodium vivax infection in Papua New Guinean children.
-
-The workbook includes the analysis-ready dataset and individual assessment schedules used in the model-based bootstrap procedure.
-
-The data were obtained from publicly available longitudinal data associated with Robinson et al. (2015) and Hofmann et al. (2017).
-
-### `Trial98_analysis.R`
+#### `Trial98_analysis.R`
 
 Performs the Trial 98 data analysis, including:
 
@@ -148,9 +157,9 @@ Rscript Trial98_analysis.R
 
 The script generates the numerical results, estimated baseline survival curves, and proportional hazards diagnostic results reported in the manuscript.
 
-### `hemophilia_PH_diagnostic.R`
+#### `hemophilia_PH_diagnostic.R`
 
-Assesses the proportional hazards assumption for the Hemophilia dataset available in the R package ICsurv, using the method of Xu, Zeng, and Lin (2026).
+Assesses the proportional hazards assumption for the Hemophilia dataset using the method of Xu, Zeng, and Lin (2026). This script also reproduces the Hemophilia proportional hazards diagnostic reported in the book chapter.
 
 Run:
 
@@ -158,17 +167,15 @@ Run:
 Rscript hemophilia_PH_diagnostic.R
 ```
 
-## Reproducibility
+## Book Chapter: Interval Censoring
 
-## Book chapter: Interval Censoring
+The following additional programs reproduce the Hemophilia and Trial 98 analyses in the book chapter. The chapter uses the same supporting functions, datasets, and IntCens executable described above.
 
-The following additional programs reproduce the Hemophilia and Trial 98 analyses in the book chapter. Run the R scripts from the repository directory. The chapter uses the same `functions.R`, `Trial98_interval_censored_451.xlsx`, and Linux `unireg` executable as the paper. In addition to the R packages listed above, install `interval`, `icenReg`, and `ggplot2`. SAS analyses require SAS/STAT with `PROC ICLIFETEST` and `PROC ICPHREG`.
-
-### Hemophilia: nonparametric survival analysis
+### Hemophilia: Nonparametric Survival Analysis
 
 1. Run `Hemophilia_R_analysis.R` to fit the interval-censored NPMLE, compute Sun's score test, and fit the Kaplan–Meier curves and ordinary log-rank test after naive conversion using right endpoints. The script creates `Hemophilia_R_fits.RData` and `hemophilia_SAS_input.csv`.
 2. Run `Hemophilia_ICLIFETEST.sas` in SAS to obtain the interval-censored survival estimates and generalized log-rank test. It creates `hemophilia_SAS_survival.csv`.
-3. Run `Hemophilia_ggplot.R` to generate `Hemophilia_Figure1_3.pdf` (and PNG) from the R fits and SAS survival estimates.
+3. Run `Hemophilia_ggplot.R` to generate `Hemophilia_Figure1_3.pdf` and `Hemophilia_Figure1_3.png` from the R fits and SAS survival estimates.
 
 ```bash
 Rscript Hemophilia_R_analysis.R
@@ -176,13 +183,13 @@ Rscript Hemophilia_R_analysis.R
 Rscript Hemophilia_ggplot.R
 ```
 
-The chi-square reference p-values in the chapter can be calculated using `pchisq(c(287.4916, 388.8765, 434), df = 3, lower.tail = FALSE)` in R. These are based on the displayed (rounded) test statistics. The Hemophilia proportional hazards diagnostic is reproduced by the existing `hemophilia_PH_diagnostic.R` script.
+The chi-square reference p-values in the chapter can be calculated using `pchisq(c(287.4916, 388.8765, 434), df = 3, lower.tail = FALSE)` in R. These are based on the displayed (rounded) test statistics. The Hemophilia proportional hazards diagnostic is reproduced by `hemophilia_PH_diagnostic.R`, as described above.
 
-### Trial 98: Cox PH regression
+### Trial 98: Cox PH Regression
 
-1. Run `Trial98_comparison.R` for the bootstrap LRT (1,000 replications), UM, ICsurv, Zeng, Lu, icenReg (500 bootstrap samples for standard errors), and Weibull regression. The script also performs the proportional hazards diagnostic and creates `trial98_SAS_input.csv`. Regression estimates, standard errors, and p-values are saved in `trial98_chapter_estimates.csv`, `trial98_chapter_SEs.csv`, and `trial98_chapter_pvalues.csv`, respectively.
+1. Run `Trial98_comparison.R` for the bootstrap LRT (1,000 bootstrap replications), UM, ICsurv, Zeng, Lu, icenReg (500 bootstrap samples for standard errors), and Weibull regression. The script also performs the proportional hazards diagnostic and creates `trial98_SAS_input.csv`. Regression estimates, standard errors, and p-values are saved in `trial98_chapter_estimates.csv`, `trial98_chapter_SEs.csv`, and `trial98_chapter_pvalues.csv`, respectively.
 2. Run `Trial98_ICPHREG.sas` in SAS for the interval-censored Cox PH regression with seven regression covariates. It creates `trial98_SAS_estimates.csv` and `trial98_SAS_covariance.csv`.
-3. Run `Trial98_SAS_Wald.R` to obtain the SAS individual and global Wald p-values reported in the chapter. The global test uses the seven regression coefficients and their covariance matrix; the spline coefficients are excluded.
+3. Run `Trial98_SAS_Wald.R` to obtain the SAS individual and global Wald p-values reported in the chapter. The global test uses the seven regression coefficients and their covariance matrix; the spline coefficients are excluded. The individual and global p-values are saved in `trial98_SAS_pvalues.csv`.
 
 ```bash
 Rscript Trial98_comparison.R
@@ -190,9 +197,12 @@ Rscript Trial98_comparison.R
 Rscript Trial98_SAS_Wald.R
 ```
 
-The SAS programs assume that the SAS working directory contains the input CSV files. If using a different working directory, specify full paths in their import and export statements. The SAS input and exported result CSV files are included for convenience; the supplied SAS outputs can also be used to reproduce the Hemophilia figure and the SAS Wald p-values without rerunning SAS.
+Run the SAS programs with the repository directory as the SAS working directory, or specify full paths in the SAS import and export statements. If R and SAS are run on different systems, transfer the generated input CSV files to the SAS working directory and the exported CSV files back to the R working directory before running the subsequent R scripts.
 
+## Reproducibility
 
-Random seeds are specified in the scripts. The simulation studies may require substantial computing time, particularly for the bootstrap procedure and the Lu and Zeng methods.
+Intermediate CSV files, saved R objects, and figures are generated by the supplied programs and are not included in the repository. Run the programs in the order described above.
+
+Random seeds for the simulations, bootstrap procedures, and proportional hazards diagnostics are specified in the corresponding scripts. The simulation studies may require substantial computing time, particularly for the bootstrap procedure and the Lu and Zeng methods.
 
 Computing times and numerical convergence may vary across computing environments.
