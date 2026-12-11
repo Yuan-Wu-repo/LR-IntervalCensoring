@@ -34,11 +34,9 @@ The comparisons with the method of Zeng, Mao, and Lin (2016) require the Linux `
 
 https://dlin.web.unc.edu/software/IntCens/
 
-The proportional hazards diagnostic scripts automatically download and compile the required C++ code provided by Xu, Zeng, and Lin (2026) from:
+The proportional hazards diagnostic scripts automatically download and compile the required C++ code provided by Xu, Zeng, and Lin (2026). No manual download is required, but an internet connection and a working C++ compiler are needed. The original code is available at:
 
 https://github.com/yangjc-xu/check-cox-int
-
-No manual download is required. However, an internet connection for the initial download and a working C++ compiler are required.
 
 SAS analyses in the book chapter require SAS/STAT with `PROC ICLIFETEST` and `PROC ICPHREG`.
 
