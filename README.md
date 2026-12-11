@@ -41,17 +41,17 @@ The proportional hazards diagnostic scripts automatically download and compile t
 
 https://github.com/yangjc-xu/check-cox-int
 
-No manual download is required. However, an internet connection for the initial download and a working C++ compiler are required. 
+No manual download is required. However, an internet connection for the initial download and a working C++ compiler are required.
 
 SAS analyses in the book chapter require SAS/STAT with `PROC ICLIFETEST` and `PROC ICPHREG`.
 
-Run all R scripts with the repository directory as the working directory. For example, after cloning the repository, use:
+The R scripts are intended to be run on a Linux server. Download all repository files into the same folder and use `cd` to enter that folder.
 
 ```bash
 cd LR-IntervalCensoring
 ```
 
-The scripts use relative paths and generate their output files in this directory. The simulation and Trial 98 regression scripts that use the Linux `unireg` executable must be run in a compatible Linux environment.
+The scripts use relative paths and generate their output files in this directory.
 
 ## Shared Functions and Data
 
@@ -176,12 +176,12 @@ The following additional programs reproduce the Hemophilia and Trial 98 analyses
 
 ### Hemophilia: Nonparametric Survival Analysis
 
-1. Run `Hemophilia_R_analysis.R` to fit the interval-censored NPMLE, compute Sun's score test, and fit the Kaplan–Meier curves and ordinary log-rank test after naive conversion using right endpoints. The script creates `Hemophilia_R_fits.RData` and `hemophilia_SAS_input.csv`.
+1. Run `Hemophilia_analysis.R` to fit the interval-censored NPMLE, compute Sun's score test, and fit the Kaplan–Meier curves and ordinary log-rank test after naive conversion using right endpoints. The script creates `Hemophilia_R_fits.RData` and `hemophilia_SAS_input.csv`.
 2. Run `Hemophilia_ICLIFETEST.sas` in SAS to obtain the interval-censored survival estimates and generalized log-rank test. It creates `hemophilia_SAS_survival.csv`.
 3. Run `Hemophilia_ggplot.R` to generate `Hemophilia_Figure1_3.pdf` and `Hemophilia_Figure1_3.png` from the R fits and SAS survival estimates.
 
 ```bash
-Rscript Hemophilia_R_analysis.R
+Rscript Hemophilia_analysis.R
 # Run Hemophilia_ICLIFETEST.sas in SAS, then:
 Rscript Hemophilia_ggplot.R
 ```
@@ -200,7 +200,7 @@ Rscript Trial98_comparison.R
 Rscript Trial98_SAS_Wald.R
 ```
 
-Run the SAS programs with the repository directory as the SAS working directory, or specify full paths in the SAS import and export statements. If R and SAS are run on different systems, transfer the generated input CSV files to the SAS working directory and the exported CSV files back to the R working directory before running the subsequent R scripts.
+Specify the appropriate file paths in the SAS programs before running them.
 
 ## Reproducibility
 
