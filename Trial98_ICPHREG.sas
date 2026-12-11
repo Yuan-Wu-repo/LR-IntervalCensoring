@@ -1,5 +1,5 @@
 /* Trial 98: interval-censored Cox PH regression in SAS 9.4 */
-/* Run in the repository directory, or specify full CSV paths. */
+/* Specify full CSV paths. */
 
 proc import datafile="trial98_SAS_input.csv"
     out=trial98 dbms=csv replace;
