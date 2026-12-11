@@ -1,5 +1,5 @@
-/* Specify full CSV paths. */
-/* Import Hemophilia data */
+/* Hemophilia data: Compare survival curves based on Sun's scores */
+/* Specify full CSV paths */
 proc import datafile="hemophilia_SAS_input.csv"
     out=hemo dbms=csv replace;
     getnames=yes;
