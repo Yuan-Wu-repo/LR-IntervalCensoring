@@ -45,7 +45,7 @@ No manual download is required. However, an internet connection for the initial 
 
 SAS analyses in the book chapter require SAS/STAT with `PROC ICLIFETEST` and `PROC ICPHREG`.
 
-The R scripts are intended to be run on a Linux server. Download all repository files into the same folder and use `cd` to enter that folder.
+The R scripts are intended to be run on a Linux server. Download all repository files into the same folder and use `cd` to enter that folder. For example:
 
 ```bash
 cd LR-IntervalCensoring
