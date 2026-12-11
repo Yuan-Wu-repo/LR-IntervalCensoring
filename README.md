@@ -30,14 +30,11 @@ install.packages(c("MASS", "pracma", "survival", "ICsurv",
                    "ggplot2", "interval", "icenReg"))
 ```
 
-The comparisons with the method of Zeng, Mao, and Lin (2016) require the `unireg` executable from the IntCens software:
+The comparisons with the method of Zeng, Mao, and Lin (2016) require the Linux `unireg` executable from the IntCens software:
 
 https://dlin.web.unc.edu/software/IntCens/
 
-Download the Linux executable and place it in the repository directory with the filename `unireg`.
-
-The proportional hazards diagnostic scripts automatically download and compile the required C++ code provided by Xu, Zeng, and Lin
-(2026) from:
+The proportional hazards diagnostic scripts automatically download and compile the required C++ code provided by Xu, Zeng, and Lin (2026) from:
 
 https://github.com/yangjc-xu/check-cox-int
 
@@ -45,13 +42,17 @@ No manual download is required. However, an internet connection for the initial 
 
 SAS analyses in the book chapter require SAS/STAT with `PROC ICLIFETEST` and `PROC ICPHREG`.
 
-The R scripts are intended to be run on a Linux server. Download all repository files into the same folder and use `cd` to enter that folder. For example:
+## Running the Programs
+
+The R scripts are intended to be run on a Linux server. Download all repository files into the same folder and place the downloaded Linux executable in that folder with the filename `unireg`. Use `cd` to enter that folder. For example:
 
 ```bash
 cd LR-IntervalCensoring
 ```
 
-The scripts use relative paths and generate their output files in this directory.
+The scripts generate their output files in this folder.
+
+Specify the appropriate file paths in the SAS programs before running them.
 
 ## Shared Functions and Data
 
@@ -199,8 +200,6 @@ Rscript Trial98_comparison.R
 # Run Trial98_ICPHREG.sas in SAS, then:
 Rscript Trial98_SAS_Wald.R
 ```
-
-Specify the appropriate file paths in the SAS programs before running them.
 
 ## Reproducibility
 
