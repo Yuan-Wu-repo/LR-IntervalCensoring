@@ -2,7 +2,7 @@
 
 This repository provides R and SAS code and data for two related works on interval-censored survival data:
 
-- Research article: **A Likelihood Ratio Testing Approach for Interval-Censored Data**, by Yuan Wu and Susan Halabi.
+- Research article: **A Likelihood Ratio Testing Approach for Interval-Censored Data**.
 - Book chapter: **Interval Censoring**.
 
 ## Software Requirements
