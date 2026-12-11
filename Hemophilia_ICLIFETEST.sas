@@ -1,4 +1,4 @@
-/* Run in the repository directory, or specify full CSV paths. */
+/* Specify full CSV paths. */
 /* Import Hemophilia data */
 proc import datafile="hemophilia_SAS_input.csv"
     out=hemo dbms=csv replace;
