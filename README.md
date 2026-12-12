@@ -19,8 +19,8 @@ The following R packages are used in the research article and book chapter:
 - Rcpp
 - RcppArmadillo
 - ggplot2
-- interval (book chapter)
-- icenReg (book chapter)
+- interval
+- icenReg 
 
 The additional packages can be installed using:
 
