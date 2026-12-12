@@ -755,10 +755,6 @@ for (cov.index in seq_len(p.ph)) {
 }
 dev.off()
 
-save(ph.results, ph.process, fit.ph, Time.ph, X.ph,
-     file = "trial98_PH_diagnostic.RData")
-
-ph.check <- list(results = ph.results, process = ph.process, fit = fit.ph)
 #######################################################################################
 
 unlink(zeng.exe)
