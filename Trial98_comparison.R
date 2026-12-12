@@ -47,7 +47,6 @@ cat("Covariates:", paste(covariate.names, collapse = ", "), "\n")
 #######################################################################################
 #### Zeng software
 #######################################################################################
-### Zeng software
 zeng.exe <- tempfile("unireg_")
 file.copy("unireg", zeng.exe, overwrite = TRUE)
 Sys.chmod(zeng.exe, mode = "0755")
